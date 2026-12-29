@@ -1,0 +1,161 @@
+lokio:
+  modes:
+    light:
+
+      # Фон
+      lovelace-background: center / cover no-repeat url("/local/images/light-wood.jpg") fixed  # Фоновое изображение
+      lokio-background-contrast-color: rgba(255,255,255,0.5)  # Контрастная подложка
+
+      # Кнопки
+      lokio-button-card-background-color: rgba(255,255,255,1)  # Фон кнопок
+      lokio-button-card-accent-color: rgba(140,140,140,0.1)  # Фон иконок
+      lokio-button-card-name-color: var(--primary-text-color)  # Цвет названия
+      lokio-button-card-state-color: var(--secondary-text-color)  # Цвет статуса
+      lokio-button-card-icon-color: rgba(33,33,33,0.6)  # Цвет иконки
+      lokio-button-card-icon-active-color: rgba(255,193,7,0.8)  # Активная иконка
+
+      # Климат
+      lokio-climate-text-color: rgba(40,40,40,0.95)  # Основной текст
+      lokio-climate-secondary-text-color: rgba(90,90,90,0.85)  # Вторичный текст
+      lokio-climate-icon-color: rgba(70,70,70,0.70)  # Цвет иконок климата
+      lokio-climate-control-background: rgba(245,245,245,0.95)  # Фон кнопок температуры
+      lokio-climate-control-border: rgba(0,0,0,0.10)  # Рамка кнопок температуры
+      lokio-climate-control-icon-color: rgba(60,60,60,0.75)  # Иконки кнопок температуры
+      lokio-climate-graph-line-color: rgba(55,165,215,1)  # Линия графика
+      lokio-climate-difference-background: rgba(176,92,55,0.18)  # Фон разницы температур
+      lokio-climate-difference-color: rgba(150,72,40,1)  # Цвет разницы температур
+
+      # Bubble Card
+      lokio-bubble-card-background-color: rgba(255,255,255,1)  # Фон Bubble Card
+      lokio-popup-background-color: rgba(240,240,240,1)  # Фон popup
+    dark:
+
+      # Фон
+      lovelace-background: center / cover no-repeat url("/local/images/gray-wood.png") fixed  # Фоновое изображение
+      lokio-background-contrast-color: rgba(0,0,0,0.5)  # Контрастная подложка
+
+      # Кнопки
+      lokio-button-card-background-color: rgba(150,150,150,0.2)  # Фон кнопок
+      lokio-button-card-accent-color: rgba(255,255,255,0.1)  # Фон иконок
+      lokio-button-card-name-color: var(--primary-text-color)  # Цвет названия
+      lokio-button-card-state-color: var(--secondary-text-color)  # Цвет статуса
+      lokio-button-card-icon-color: rgba(215,215,215,1)  # Цвет иконки
+      lokio-button-card-icon-active-color: rgba(255,193,7,0.8)  # Активная иконка
+
+      # Климат
+      lokio-climate-text-color: rgba(235,237,239,0.95)  # Основной текст
+      lokio-climate-secondary-text-color: rgba(190,193,197,0.85)  # Вторичный текст
+      lokio-climate-icon-color: rgba(190,193,197,0.75)  # Цвет иконок климата
+      lokio-climate-control-background: rgba(40,43,47,0.95)  # Фон кнопок температуры
+      lokio-climate-control-border: rgba(255,255,255,0.11)  # Рамка кнопок температуры
+      lokio-climate-control-icon-color: rgba(190,193,197,0.85)  # Иконки кнопок температуры
+      lokio-climate-graph-line-color: rgba(75,177,225,1)  # Линия графика
+      lokio-climate-difference-background: rgba(126,74,50,0.72)  # Фон разницы температур
+      lokio-climate-difference-color: rgba(227,170,134,1)  # Цвет разницы температур
+
+      # Bubble Card
+      lokio-bubble-card-background-color: rgba(70,70,70,1)  # Фон Bubble Card
+      lokio-popup-background-color: rgba(30,30,30,1)  # Фон popup
+
+  # Bubble Card
+  bubble-pop-up-main-background-color: var(--lokio-popup-background-color)  # Фон popup Bubble
+  bubble-select-main-background-color: var(--lokio-bubble-card-background-color)  # Фон списка
+  bubble-climate-background-color: var(--lokio-bubble-card-background-color)  # Фон климата Bubble
+  bubble-button-accent-color: var(--lokio-bubble-card-background-color)  # Акцент Bubble
+  secondary-background-color: var(--lokio-bubble-card-background-color)  # Вторичный фон HA
+
+  # Button Card
+  button-card-name-color: var(--lokio-button-card-name-color)  # Цвет названия кнопки
+  button-card-state-color: var(--lokio-button-card-state-color)  # Цвет статуса кнопки
+  button-card-icon-color: var(--lokio-button-card-icon-color)  # Цвет иконки кнопки
+  button-card-icon-active-color: var(--lokio-button-card-icon-active-color)  # Активная иконка кнопки
+  button-card-font-size: 16px  # Размер шрифта кнопки
+
+  # Карточки
+  ha-card-background: initial  # Фон карточек HA (по умолчанию)
+  ha-card-border-color: initial  # Цвет рамки (по умолчанию)
+  ha-card-border-width: initial  # Толщина рамки (по умолчанию)
+  ha-card-border-radius: 28px  # Скругление карточек
+  ha-card-box-shadow: 0.5px 0.5px 1px 0px rgba(255,255,255,0.40) inset, -0.5px -0.5px 1px 0px rgba(255,255,255,0.10) inset, 0px 1px 2px 0px rgba(0,0,0,0.10)  # Тень карточек
+
+  # Отступы
+  horizontal-stack-card-margin: initial  # Отступ горизонтального стека (по умолчанию)
+  vertical-stack-card-margin: initial  # Отступ вертикального стека (по умолчанию)
+  grid-card-gap: initial  # Промежуток сетки (по умолчанию)
+  masonry-view-card-margin: initial  # Отступ карточек Masonry (по умолчанию)
+  vertical-stack-card-gap: initial  # Промежуток вертикального стека (по умолчанию)
+  stack-card-gap: initial  # Промежуток стека (по умолчанию)
+
+  # Масштаб
+  card-portrait: 0.85  # Масштаб портретного режима
+
+  # Прочее
+  mdc-theme-surface: initial  # Фон поверхности MDC (по умолчанию)
+
+  # Группа кнопок
+  lokio-button-group-background: transparent  # Фон группы
+  lokio-button-group-gap: 8px  # Интервал кнопок
+  lokio-button-group-button-height: 65px  # Высота кнопки
+  lokio-button-group-button-radius: 10px  # Скругление
+  lokio-button-group-button-background: var(--lokio-button-card-background-color)  # Фон кнопки
+  lokio-button-group-active-background: var(--lokio-button-group-button-background)  # Активный фон
+  lokio-button-group-text-color: var(--primary-text-color)  # Цвет текста
+  lokio-button-group-active-text-color: var(--lokio-button-group-text-color)  # Активный текст
+  lokio-button-group-icon-color: var(--lokio-button-card-icon-color)  # Цвет иконки
+  lokio-button-group-active-icon-color: '#ffd166'  # Активная иконка
+  lokio-button-group-icon-size: 24px  # Размер иконки
+  lokio-button-group-font-size: 13px  # Размер текста
+  lokio-button-group-font-weight: 500  # Насыщенность текста
+  lokio-button-group-padding: 6px  # Внутренний отступ
+  lokio-button-group-content-gap: 4px  # Интервал иконки и текста
+  lokio-button-group-border: 1px solid rgba(255,255,255,0.35)  # Рамка кнопки
+  lokio-button-group-active-border: var(--lokio-button-group-border)  # Активная рамка
+  lokio-button-group-shadow: var(--ha-card-box-shadow)  # Тень кнопки
+  lokio-button-group-indicator-display: block  # Видимость
+  lokio-button-group-indicator-color: '#ffd166'  # Цвет индикатора
+  lokio-button-group-indicator-width: 22px  # Ширина индикатора
+  lokio-button-group-indicator-height: 2px  # Толщина индикатора
+  lokio-button-group-indicator-radius: 2px  # Скругление индикатора
+
+  # Lokio Light Card
+  lokio-light-background: "var(--lokio-button-card-background-color, var(--ha-card-background, #303030))"  # Фон карточки
+  lokio-light-border: "1px solid rgba(255,255,255,.13)"  # Рамка
+  lokio-light-shadow: "var(--ha-card-box-shadow, none)"  # Тень
+  lokio-light-radius: "14px"  # Скругление
+  lokio-light-padding: "12px"  # Отступ
+  lokio-light-height: "106px"  # Высота с ползунком
+  lokio-light-compact-height: "82px"  # Высота без ползунка
+  lokio-light-gap: "8px"  # Интервал колонок
+  lokio-light-icon-box-size: "64px"  # Размер области иконки
+  lokio-light-compact-icon-box-size: "56px"  # Размер области без ползунка
+  lokio-light-icon-box-radius: "14px"  # Скругление области иконки
+  lokio-light-icon-box-background: "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.10), transparent 76%), var(--lokio-button-card-accent-color, transparent)"  # Фон выключенной иконки
+  lokio-light-icon-box-active-background: "radial-gradient(ellipse at 50% 48%, rgba(255,233,163,.76) 0%, rgba(255,199,92,.54) 23%, rgba(255,169,50,.30) 43%, rgba(255,152,42,.10) 62%, transparent 78%), var(--lokio-button-card-accent-color, transparent)"  # Свечение включенной иконки
+  lokio-light-icon-size: "36px"  # Размер иконки
+  lokio-light-icon-color: "var(--lokio-button-card-icon-color, var(--secondary-text-color))"  # Цвет иконки
+  lokio-light-active-icon-color: "#ffe5a8"  # Активная иконка
+  lokio-light-name-color: "var(--lokio-button-card-name-color, var(--primary-text-color))"  # Название
+  lokio-light-name-size: "16px"  # Размер названия
+  lokio-light-name-weight: "500"  # Вес названия
+  lokio-light-status-color: "var(--lokio-button-card-state-color, var(--secondary-text-color))"  # Статус
+  lokio-light-status-size: "12px"  # Размер статуса
+  lokio-light-percent-color: "var(--primary-text-color)"  # Проценты
+  lokio-light-percent-size: "16px"  # Размер процентов
+  lokio-light-toggle-width: "40px"  # Ширина переключателя
+  lokio-light-toggle-height: "24px"  # Высота переключателя
+  lokio-light-toggle-hit-width: "44px"  # Ширина зоны нажатия
+  lokio-light-toggle-hit-height: "40px"  # Высота зоны нажатия
+  lokio-light-toggle-off-color: "rgba(130,147,152,.72)"  # Выключенный переключатель
+  lokio-light-toggle-on-color: "#ffd166"  # Включенный переключатель
+  lokio-light-toggle-thumb-size: "20px"  # Размер бегунка переключателя
+  lokio-light-toggle-thumb-color: "#f5f5f5"  # Цвет бегунка переключателя
+  lokio-light-toggle-thumb-shadow: "0 1px 2px rgba(0,0,0,.2)"  # Тень бегунка переключателя
+  lokio-light-slider-height: "28px"  # Высота зоны ползунка
+  lokio-light-slider-track-height: "10px"  # Толщина дорожки
+  lokio-light-slider-track-radius: "6px"  # Скругление дорожки
+  lokio-light-slider-active-color: "#ffd166"  # Заполненная дорожка
+  lokio-light-slider-inactive-color: "#829398"  # Пустая дорожка
+  lokio-light-slider-thumb-size: "22px"  # Размер бегунка
+  lokio-light-slider-thumb-color: "#f5f5f5"  # Цвет бегунка
+  lokio-light-slider-thumb-shadow: "0 1px 3px rgba(0,0,0,.2)"  # Тень бегунка
+  lokio-light-disabled-opacity: ".45"  # Прозрачность недоступных контролов

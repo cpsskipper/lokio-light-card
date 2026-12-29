@@ -1,0 +1,6 @@
+type: custom:lokio-light-card
+entity: light.device_light_1_brightness
+name: Светильник
+icon: mdi:ceiling-light
+show_status: false
+show_slider: true
