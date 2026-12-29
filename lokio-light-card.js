@@ -1,4 +1,4 @@
-// Lokio Light Card v1.0.2
+// Lokio Light Card v1.0.3
 class LokioLightCard extends HTMLElement {
   constructor(){super();this.attachShadow({mode:'open'});this._drag=false;this._pending=false;this._target=null;this._timer=null;}
   setConfig(config){
@@ -48,7 +48,19 @@ class LokioLightCard extends HTMLElement {
       if(!this._drag){if(Number(this._slider.value)!==n)this._slider.value=String(n);this._paint(n);if(!a)this._percent.textContent='—';}
     }
   }
-  async _call(service,data={}){if(this._pending||!this._hass||!this._available(this._state()))return;this._pending=true;this._update();try{await this._hass.callService('light',service,{entity_id:this._config.entity,...data});}catch(error){this._clearTarget();console.error('Lokio Light Card:',error);this.dispatchEvent(new CustomEvent('hass-notification',{detail:{message:'Lokio Light Card: '+(error?.message??String(error))},bubbles:true,composed:true}));}finally{this._pending=false;this._update();}}
+  async _call(service,data={}){if(this._pending||!this._hass||!this._available(this._state()))return;this._pending=true;this._update();try{const entity_id=this._config.entity;
+      if(service==='turn_on' && data.brightness_pct>0 && this._state()?.state==='off'){
+        clearTimeout(this._timer);this._timer=null;
+        await this._hass.callService('light','turn_on',{entity_id});
+        const deadline=Date.now()+5000;
+        while(this._state()?.state!=='on'){
+          if(this._config.entity!==entity_id||!this._available(this._state())||Date.now()>=deadline)throw new Error('Не подтверждено включение света');
+          await new Promise(resolve=>setTimeout(resolve,50));
+        }
+        if(this._config.entity!==entity_id||!this._available(this._state()))throw new Error('Сущность изменилась или недоступна');
+        this._holdTarget(true,data.brightness_pct);
+      }
+      await this._hass.callService('light',service,{entity_id,...data});}catch(error){this._clearTarget();console.error('Lokio Light Card:',error);this.dispatchEvent(new CustomEvent('hass-notification',{detail:{message:'Lokio Light Card: '+(error?.message??String(error))},bubbles:true,composed:true}));}finally{this._pending=false;this._update();}}
 }
 if(!customElements.get('lokio-light-card'))customElements.define('lokio-light-card',LokioLightCard);
 window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type==='lokio-light-card'))window.customCards.push({type:'lokio-light-card',name:'Lokio Light Card',description:'Light control with optional status and brightness slider',preview:false});
